@@ -5,7 +5,8 @@
 using namespace std;
 
 class Transactions {
-    public:
+public:
+
     // Default constructor
     Transactions();
     // Gets the amount in cents
@@ -28,7 +29,8 @@ class Transactions {
 
     // Virtual destructor
     virtual ~Transactions() = default;
-    private:
+    
+private:
     long long amount_in_cents;
     string date_of_transaction;
     string description_of_transaction;
