@@ -1,4 +1,5 @@
 
+
 #ifndef EXPENSE_H
 #define EXPENSE_H
 
@@ -6,9 +7,12 @@
 
 class Expense : public Transactions {
 public:
+    // Default constructor
     Expense();
 
-    long long calculate_balance_effect() const override;
+    // Calculate new balance after expense
+    long long calculate_balance_effect(long long current_balance) const override;
 };
 
 #endif
+
