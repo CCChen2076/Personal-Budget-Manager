@@ -4,33 +4,44 @@
 
 using namespace std;
 
-Income::Income(double amount, const string& category,
-               const string& date, const string& desc,
-               const string& source)
-    : Transaction(amount, category, date, desc), source_(source)
+Income::Income()
+    : Transactions(), category_(""), source_("")
 {
 }
 
-string Income::getSource() const {
+Income::Income(double amount_in_dollars, const string& category,
+               const string& date, const string& description,
+               const string& source)
+    : Transactions(), category_(category), source_(source)
+{
+    update_transaction(amount_in_dollars, date, description);
+}
+
+string Income::get_category() const {
+    return category_;
+}
+
+string Income::get_source() const {
     return source_;
 }
 
-double Income::getSignedAmount() const {
-    return amount_;
+void Income::set_category(const string& category) {
+    category_ = category;
 }
 
-string Income::getType() const {
-    return "INCOME";
+void Income::set_source(const string& source) {
+    source_ = source;
 }
 
-void Income::printSummary() const {
-    cout << "[" << date_ << "] " << getType()
-         << " | +$" << fixed << setprecision(2) << amount_
+long long Income::calculate_balance_effect(long long current_balance) const {
+    return current_balance + get_amount_in_cents();
+}
+
+void Income::print_summary() const {
+    double dollars = get_amount_in_cents() / 100.0;
+    cout << "[" << get_date_of_transaction() << "] INCOME"
+         << " | +$" << fixed << setprecision(2) << dollars
          << " | Category: " << category_
          << " | Source: " << source_
-         << " (" << description_ << ")" << endl;
-}
-
-string Income::getExtraData() const {
-    return source_;
+         << " (" << get_description_of_transaction() << ")" << endl;
 }
