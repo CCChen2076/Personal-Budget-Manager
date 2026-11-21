@@ -5,13 +5,14 @@
 
 using namespace std;
 
-// Constructor
+// Default constructor
 Expense::Expense() : Transactions()
 {
 }
 
-// Calculate how expense affects balance
-long long Expense::calculate_balance_effect() const
+// Subtract expense from current balance
+long long Expense::calculate_balance_effect(long long current_balance) const
 {
-    return -get_amount_in_cents();
+    return current_balance - get_amount_in_cents();
 }
+
