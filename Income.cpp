@@ -1,6 +1,6 @@
 #include <iostream>
 #include <iomanip>
-#include "income.h"
+#include "Income.h"
 
 using namespace std;
 

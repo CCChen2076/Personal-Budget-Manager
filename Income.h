@@ -2,9 +2,9 @@
 #define INCOME_H
 
 #include <string>
-#include "transaction.h"
+#include "Transactions.h"
 
-class Income : public Transaction {
+class Income : public Transactions {
 public:
     // Default constructor
     Income();
@@ -14,7 +14,7 @@ public:
 
     // Getters and setters for category and source
     std::string get_category() const;
-    std::string fet_source() const;
+    std::string get_source() const;
     void set_category(const std::string& category);
     void set_source(const std::string& source);
 

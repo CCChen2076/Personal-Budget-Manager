@@ -1,4 +1,3 @@
-
 #ifndef SAVINGS_H
 #define SAVINGS_H
 
@@ -8,7 +7,7 @@ class Savings : public Transactions {
 public:
     Savings();
 
-    long long calculate_balance_effect() const override;
+    long long calculate_balance_effect(long long current_balance) const override;
 };
 
 #endif
