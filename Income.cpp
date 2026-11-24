@@ -1,5 +1,6 @@
 #include <iostream>
 #include <iomanip>
+#include <sstream>
 #include "Income.h"
 
 using namespace std;
@@ -44,4 +45,17 @@ void Income::print_summary() const {
          << " | Category: " << category_
          << " | Source: " << source_
          << " (" << get_description_of_transaction() << ")" << endl;
+}
+
+string Income::get_type() const {
+    return "INCOME";
+}
+
+string Income::serialize() const {
+    ostringstream oss;
+    oss << "INCOME|" << get_amount_in_cents() << "|"
+        << get_date_of_transaction() << "|"
+        << get_description_of_transaction() << "|"
+        << category_ << "|" << source_;
+    return oss.str();
 }
