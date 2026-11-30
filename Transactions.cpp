@@ -17,11 +17,11 @@ long long Transactions::get_amount_in_cents() const {
     return amount_in_cents;
 }
 
-string Transactions::get_date_of_transaction() const {
+std::string Transactions::get_date_of_transaction() const {
     return date_of_transaction;
 }
 
-string Transactions::get_description_of_transaction() const {
+std::string Transactions::get_description_of_transaction() const {
     return description_of_transaction;
 }
 
@@ -32,7 +32,7 @@ bool Transactions::valid_transaction(double user_amount_in_dollars) const{
     return true;
 }
 
-void Transactions::update_transaction(double user_amount_in_dollars, string user_date_of_transaction, string user_description_of_transaction) {
+void Transactions::update_transaction(double user_amount_in_dollars, std::string user_date_of_transaction, std::string user_description_of_transaction) {
     if (!valid_transaction(user_amount_in_dollars)) {
         return;
     }
