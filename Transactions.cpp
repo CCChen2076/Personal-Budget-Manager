@@ -1,5 +1,6 @@
 #include <string>
 #include <cmath>
+#include <cctype>
 #include "Transactions.h"
 
 Transactions::Transactions() {
@@ -9,7 +10,7 @@ Transactions::Transactions() {
 }
 
 long long Transactions::convert_to_cents(double user_amount_in_dollars) {
-    amount_in_cents = round(100 * user_amount_in_dollars);
+    amount_in_cents = static_cast<long long>(round(100.0 * user_amount_in_dollars));
     return amount_in_cents;
 }
 
@@ -25,9 +26,24 @@ std::string Transactions::get_description_of_transaction() const {
     return description_of_transaction;
 }
 
-bool Transactions::valid_transaction(double user_amount_in_dollars) const{
+bool Transactions::valid_transaction(double user_amount_in_dollars) const {
     if (user_amount_in_dollars < 0) {
         return false;
+    }
+    return true;
+}
+
+bool Transactions::valid_date(const std::string& date) const {
+    if (date.length() != 10 || date[2] != '/' || date[5] != '/') {
+        return false;
+    }
+    for (size_t i = 0; i < date.length(); i++) {
+        if (i == 2 || i == 5) {
+            continue;
+        }
+        if (!isdigit(static_cast<unsigned char>(date[i]))) {
+            return false;
+        }
     }
     return true;
 }
