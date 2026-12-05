@@ -90,13 +90,15 @@ Each derived class overrides the `calculate_balance_effect()` function to determ
 
 ### BudgetManager
 
-Manages financial transactions, category budgets, savings calculations, financial summaries, and local file storage.
+Serves as the primary management class of the final application. It manages financial transactions, category budgets, savings calculations, financial summaries, and local file storage.
+
+Its development builds upon the transaction management concepts established in the original Ledger implementation.
 
 ### Ledger
 
-Provides a separate transaction management implementation using a doubly linked list. Its functionality includes transaction insertion, removal, searching, history display, and running balance calculations.
+Represents the original transaction management implementation using a doubly linked list. Its functionality includes transaction insertion, removal, searching, history display, and running balance calculations.
 
-The Ledger implementation demonstrates dynamic memory allocation, pointer manipulation, and linked-list operations.
+The Ledger served as a reference during the development of BudgetManager and is retained in the repository to demonstrate the project's development process and the implementation of linked lists, pointer manipulation, and dynamic memory management.
 
 ### LedgerEntry (Struct)
 
