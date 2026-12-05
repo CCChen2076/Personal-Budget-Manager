@@ -286,4 +286,64 @@ bool BudgetManager::load_from_file(const string& filename) {
 
     ifile.close();
     return true;
+
+    long long BudgetManager::get_goal_saved_cents(
+    const string& goal_name) const {
+
+    long long total = 0;
+
+    for (size_t i = 0; i < ledger_.size(); i++) {
+        Savings* saving = dynamic_cast<Savings*>(ledger_[i]);
+
+        if (saving != nullptr &&
+            saving->get_goal_name() == goal_name) {
+
+            total += saving->get_amount_in_cents();
+        }
+    }
+
+    return total;
+}
+
+void BudgetManager::print_savings_progress(
+    const string& goal_name, double target) const {
+
+    if (target <= 0 || !isfinite(target)) {
+        cout << "Invalid savings target." << endl;
+        return;
+    }
+
+    double saved = get_goal_saved_cents(goal_name) / 100.0;
+    double remaining = target - saved;
+    double progress = (saved / target) * 100.0;
+
+    cout << fixed << setprecision(2);
+    cout << "\n--- Savings Goal Progress ---" << endl;
+    cout << "Goal: " << goal_name << endl;
+    cout << "Target: $" << target << endl;
+    cout << "Saved: $" << saved << endl;
+    cout << "Progress: " << progress << "%" << endl;
+
+    if (remaining <= 0) {
+        cout << "Congratulations! Goal reached!" << endl;
+    } else {
+        cout << "Remaining: $" << remaining << endl;
+    }
+
+    // Display a visual progress bar
+    int bars = progress >= 100 ? 20 :
+               static_cast<int>(progress / 5);
+
+    cout << "[";
+
+    for (int i = 0; i < 20; i++) {
+        if (i < bars) {
+            cout << "#";
+        } else {
+            cout << "-";
+        }
+    }
+
+    cout << "]" << endl;
+ }
 }
