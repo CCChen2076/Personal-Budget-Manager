@@ -2,53 +2,74 @@
 
 ## Overview
 
-Personal Budget Manager is a C++ application designed to help users track their income, expenses, and savings. The project uses object-oriented programming principles to organize financial transactions and calculate their effects on a user's available balance.
+Personal Budget Manager is a C++ application developed to help users manage their income, expenses, and savings. The project combines object-oriented programming and data structures to organize financial transactions, maintain transaction history, and calculate a user's available balance.
+
+Through this project, our team aims to apply fundamental C++ programming concepts to a practical financial management application.
 
 ## Features
 
-The application is designed to support:
-
-- **Income Tracking:** Record income and add it to the available balance
-- **Expense Tracking:** Record expenses and subtract them from the available balance
-- **Savings Tracking:** Allocate money toward savings while updating available funds
+- **Income Tracking:** Record income and increase the available balance
+- **Expense Tracking:** Record expenses and decrease the available balance
+- **Savings Tracking:** Allocate money toward savings and update available funds
 - **Transaction Management:** Store transaction amounts, dates, and descriptions
-- **Balance Calculation:** Calculate how individual transactions affect the balance
-- **Input Validation:** Reject transactions with negative amounts
+- **Balance Tracking:** Maintain a running balance after each transaction
+- **Transaction History:** Display all recorded transactions in insertion order
+- **Transaction Search:** Find and display transactions associated with a specified date
+- **Transaction Removal:** Remove the most recently recorded transaction
+- **Amount Validation:** Prevent negative transaction amounts from being recorded
 
 ## Class Structure
 
-The project uses four classes:
+The application consists of five classes and a supporting structure.
 
-### Transactions (Base Class)
-Stores information shared by all transactions, including:
-- Amount in cents
-- Transaction date
-- Transaction description
+### Transactions (Abstract Base Class)
 
-Provides methods for validating amounts, updating transaction information, and converting dollars to cents.
+Serves as the foundation for all transaction types. It stores transaction amounts in cents, dates, and descriptions while providing methods for amount validation, conversion, and transaction updates.
 
 ### Income (Derived Class)
-Represents incoming money and increases the available balance.
+
+Represents incoming funds and increases the available balance.
 
 ### Expense (Derived Class)
+
 Represents spending and decreases the available balance.
 
 ### Savings (Derived Class)
-Represents money allocated to savings and decreases the available spending balance.
 
-The derived classes will override the base class's `calculate_balance_effect()` function using inheritance and polymorphism.
+Represents funds allocated toward savings and decreases the available spending balance.
 
-## Technologies
+Each derived class overrides the `calculate_balance_effect()` function to determine how its transaction type affects the current balance.
 
-- C++
+### Ledger
+
+Manages transactions through a doubly linked list. The class is responsible for adding and removing transactions, searching transaction records, displaying transaction history, and maintaining the running balance.
+
+The Ledger also manages the allocation and deallocation of its dynamically allocated entries and transaction objects.
+
+### LedgerEntry (Struct)
+
+Represents an individual node within the doubly linked list. Each entry stores:
+
+- A pointer to a transaction object
+- The balance after the transaction
+- A pointer to the next entry
+- A pointer to the previous entry
+
+## Technologies and Programming Concepts
+
+- C++11
 - C++ Standard Library
 - Object-Oriented Programming
+- Encapsulation and Abstraction
+- Inheritance and Polymorphism
+- Doubly Linked Lists
+- Pointers and Dynamic Memory Management
 - Git and GitHub
 
 ## Project Structure
 
 ```text
-personal-budget-manager/
+Personal-Budget-Manager/
 ├── Transactions.h
 ├── Transactions.cpp
 ├── Income.h
@@ -57,28 +78,43 @@ personal-budget-manager/
 ├── Expense.cpp
 ├── Savings.h
 ├── Savings.cpp
+├── Ledger.h
+├── Ledger.cpp
 ├── main.cpp
+├── .gitignore
 └── README.md
 ```
 
-*This is the planned project structure. Some files and features are still under development.*
+## Compilation and Execution
+
+Compile the project using a C++11-compatible compiler:
+
+```bash
+g++ -std=c++11 -Wall -Wextra Transactions.cpp Income.cpp Expense.cpp Savings.cpp Ledger.cpp main.cpp -o budget
+```
+
+Run the application:
+
+```bash
+./budget
+```
 
 ## Development Status
 
 **In Progress**
 
-The `Transactions` base class has been implemented, including transaction validation, amount conversion, and transaction updates.
+The core transaction classes and Ledger data structure have been implemented. All source files have been successfully compiled and linked.
 
-The income, expense, and savings classes, along with the main application interface, are planned for subsequent development.
+Current development focuses on integrating these components into an interactive command-line interface, testing transaction functionality, and verifying memory management.
 
 ## Future Improvements
 
-- Store multiple transactions using vectors
-- Display transaction history
-- Calculate total income and expenses
-- Track savings progress
-- Provide a summary of the user's financial balance
+- Calculate total income, expenses, and savings
+- Provide a comprehensive financial summary
+- Track savings goals and progress
+- Improve input validation and error handling
+- Save and retrieve transaction history through file storage
 
 ## Contributors
 
-Developed as a collaborative C++ programming project by a three-person team.
+Developed by a three-person undergraduate team as a collaborative C++ programming project for CSCI 103 at the University of Southern California.

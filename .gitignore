@@ -1,1 +1,3 @@
 *.o
+/budget
+/budget_data.txt
