@@ -346,4 +346,93 @@ void BudgetManager::print_savings_progress(
 
     cout << "]" << endl;
  }
+    void BudgetManager::print_monthly_report(
+    const string& month, const string& year) const {
+
+    long long income = 0;
+    long long expenses = 0;
+    long long savings = 0;
+
+    for (size_t i = 0; i < ledger_.size(); i++) {
+
+        string date = ledger_[i]->get_date_of_transaction();
+
+        if (date.length() != 10) {
+            continue;
+        }
+
+        if (date.substr(0, 2) == month &&
+            date.substr(6, 4) == year) {
+
+            string type = ledger_[i]->get_type();
+            long long amount = ledger_[i]->get_amount_in_cents();
+
+            if (type == "INCOME") {
+                income += amount;
+            } else if (type == "EXPENSE") {
+                expenses += amount;
+            } else if (type == "SAVINGS") {
+                savings += amount;
+            }
+        }
+    }
+
+    cout << fixed << setprecision(2);
+
+    cout << "\n--- Monthly Financial Report ---" << endl;
+    cout << "Month: " << month << "/" << year << endl;
+
+    cout << "Total Income: $" << income / 100.0 << endl;
+    cout << "Total Expenses: $" << expenses / 100.0 << endl;
+    cout << "Total Savings: $" << savings / 100.0 << endl;
+
+    cout << "Remaining Balance: $"
+         << (income - expenses - savings) / 100.0
+         << endl;
+
+    if (income > 0) {
+        cout << "Savings Rate: "
+             << (100.0 * savings / income)
+             << "%" << endl;
+    }
+    }
+    void BudgetManager::search_transactions(
+    const string& keyword) const {
+
+    bool found = false;
+
+    cout << "\n--- Search Results ---" << endl;
+
+    for (size_t i = 0; i < ledger_.size(); i++) {
+
+        Transactions* t = ledger_[i];
+
+        string description =
+            t->get_description_of_transaction();
+
+        string category = t->get_category();
+        string date = t->get_date_of_transaction();
+        string type = t->get_type();
+
+        Savings* saving = dynamic_cast<Savings*>(t);
+
+        if (description.find(keyword) != string::npos ||
+            category.find(keyword) != string::npos ||
+            date.find(keyword) != string::npos ||
+            type.find(keyword) != string::npos ||
+            (saving != nullptr &&
+             saving->get_goal_name().find(keyword)
+             != string::npos)) {
+
+            cout << i + 1 << ". ";
+            t->print_summary();
+
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "No matching transactions found." << endl;
+    }
+    }
 }
