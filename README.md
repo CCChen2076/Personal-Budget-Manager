@@ -2,49 +2,101 @@
 
 ## Overview
 
-Personal Budget Manager is a C++ application developed to help users manage their income, expenses, and savings. The project combines object-oriented programming and data structures to organize financial transactions, maintain transaction history, and calculate a user's available balance.
+Personal Budget Manager is a C++ command-line application developed to help users manage their income, expenses, savings, and personal budgets. The project applies object-oriented programming and data structures to organize financial transactions, maintain transaction history, and calculate available balances.
 
-Through this project, our team aims to apply fundamental C++ programming concepts to a practical financial management application.
+Developed as a collaborative undergraduate programming project, the application demonstrates the practical implementation of fundamental C++ concepts in personal financial management.
 
 ## Features
 
-- **Income Tracking:** Record income and increase the available balance
-- **Expense Tracking:** Record expenses and decrease the available balance
-- **Savings Tracking:** Allocate money toward savings and update available funds
-- **Transaction Management:** Store transaction amounts, dates, and descriptions
-- **Balance Tracking:** Maintain a running balance after each transaction
-- **Transaction History:** Display all recorded transactions in insertion order
-- **Transaction Search:** Find and display transactions associated with a specified date
-- **Transaction Removal:** Remove the most recently recorded transaction
-- **Amount Validation:** Prevent negative transaction amounts from being recorded
+- **Income Tracking:** Record income, including recurring income
+- **Expense Tracking:** Record and categorize expenses
+- **Savings Management:** Allocate funds toward savings
+- **Transaction Management:** Add, edit, delete, and display financial transactions
+- **Category Budgeting:** Establish spending limits for individual expense categories
+- **Financial Summary:** View available balances, savings, and budget information
+- **Data Persistence:** Save and retrieve financial records through local file storage
+- **Interactive Interface:** Navigate application features through a command-line menu
+
+## Getting Started
+
+### Prerequisites
+
+- C++ compiler supporting C++11 or later (GCC or Clang)
+- Git
+- Terminal or command prompt
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/CCChen2076/Personal-Budget-Manager.git
+cd Personal-Budget-Manager
+```
+
+### 2. Compile the Program
+
+```bash
+g++ -std=c++11 -Wall -Wextra *.cpp -o budget
+```
+
+### 3. Run the Application
+
+On macOS or Linux:
+
+```bash
+./budget
+```
+
+### 4. Application Menu
+
+```text
+=== Personal Finance Manager ===
+
+1. Add Income
+2. Add Expense
+3. Edit Income or Expense
+4. Delete Income or Expense
+5. Add Savings Contribution
+6. Set Category Budget Limit
+7. View All Transactions
+8. View Budget & Balance Summary
+9. Save & Exit
+```
+
+Select an option by entering its corresponding number and following the instructions displayed in the terminal.
+
+Financial records are stored locally in `budget_data.txt`. This file is excluded from version control to prevent saved financial data from being committed to the repository.
 
 ## Class Structure
 
-The application consists of five classes and a supporting structure.
+The project contains six classes and supporting data structures.
 
 ### Transactions (Abstract Base Class)
 
-Serves as the foundation for all transaction types. It stores transaction amounts in cents, dates, and descriptions while providing methods for amount validation, conversion, and transaction updates.
+Serves as the foundation for all transaction types and defines the shared attributes and behaviors of financial transactions.
 
 ### Income (Derived Class)
 
-Represents incoming funds and increases the available balance.
+Represents incoming funds, including recurring income, and increases the available balance.
 
 ### Expense (Derived Class)
 
-Represents spending and decreases the available balance.
+Represents spending, supports expense categorization, and decreases the available balance.
 
 ### Savings (Derived Class)
 
-Represents funds allocated toward savings and decreases the available spending balance.
+Represents funds allocated toward savings and adjusts the available spending balance accordingly.
 
 Each derived class overrides the `calculate_balance_effect()` function to determine how its transaction type affects the current balance.
 
+### BudgetManager
+
+Manages financial transactions, category budgets, savings calculations, financial summaries, and local file storage.
+
 ### Ledger
 
-Manages transactions through a doubly linked list. The class is responsible for adding and removing transactions, searching transaction records, displaying transaction history, and maintaining the running balance.
+Provides a separate transaction management implementation using a doubly linked list. Its functionality includes transaction insertion, removal, searching, history display, and running balance calculations.
 
-The Ledger also manages the allocation and deallocation of its dynamically allocated entries and transaction objects.
+The Ledger implementation demonstrates dynamic memory allocation, pointer manipulation, and linked-list operations.
 
 ### LedgerEntry (Struct)
 
@@ -62,14 +114,19 @@ Represents an individual node within the doubly linked list. Each entry stores:
 - Object-Oriented Programming
 - Encapsulation and Abstraction
 - Inheritance and Polymorphism
+- Abstract Classes and Virtual Functions
 - Doubly Linked Lists
+- Vectors
 - Pointers and Dynamic Memory Management
+- File Input and Output
 - Git and GitHub
 
 ## Project Structure
 
 ```text
 Personal-Budget-Manager/
+├── BudgetManager.h
+├── BudgetManager.cpp
 ├── Transactions.h
 ├── Transactions.cpp
 ├── Income.h
@@ -84,36 +141,6 @@ Personal-Budget-Manager/
 ├── .gitignore
 └── README.md
 ```
-
-## Compilation and Execution
-
-Compile the project using a C++11-compatible compiler:
-
-```bash
-g++ -std=c++11 -Wall -Wextra Transactions.cpp Income.cpp Expense.cpp Savings.cpp Ledger.cpp main.cpp -o budget
-```
-
-Run the application:
-
-```bash
-./budget
-```
-
-## Development Status
-
-**In Progress**
-
-The core transaction classes and Ledger data structure have been implemented. All source files have been successfully compiled and linked.
-
-Current development focuses on integrating these components into an interactive command-line interface, testing transaction functionality, and verifying memory management.
-
-## Future Improvements
-
-- Calculate total income, expenses, and savings
-- Provide a comprehensive financial summary
-- Track savings goals and progress
-- Improve input validation and error handling
-- Save and retrieve transaction history through file storage
 
 ## Contributors
 
