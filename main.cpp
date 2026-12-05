@@ -33,7 +33,7 @@ int main() {
     }
 
     int choice = 0;
-    while (choice != 9) {
+    while (choice != 12) {
         cout << "\n=== Personal Finance Manager ===" << endl;
         cout << "1. Add Income" << endl;
         cout << "2. Add Expense" << endl;
@@ -43,14 +43,17 @@ int main() {
         cout << "6. Set Category Budget Limit" << endl;
         cout << "7. View All Transactions" << endl;
         cout << "8. View Budget & Balance Summary" << endl;
-        cout << "9. Save & Exit" << endl;
+        cout << "9. View Savings Goal Progress" << endl;
+        cout << "10. View Monthly Financial Report" << endl;
+        cout << "11. Search Transactions" << endl;
+        cout << "12. Save & Exit" << endl;
         cout << "Enter choice: ";
         cin >> choice;
 
         if (cin.fail()) {
             cin.clear();
             cin.ignore(10000, '\n');
-            cout << "Invalid input. Please enter a number 1-9." << endl;
+            cout << "Invalid input. Please enter a number 1-12." << endl;
             continue;
         }
         cin.ignore(10000, '\n');
@@ -241,16 +244,61 @@ int main() {
 
         } else if (choice == 8) {
             manager.print_budget_status();
-
         } else if (choice == 9) {
-            if (manager.save_to_file(DATA_FILE)) {
-                cout << "Saved data to " << DATA_FILE << ". Goodbye!" << endl;
-            } else {
-                cout << "Error saving data to " << DATA_FILE << "." << endl;
+        
+            string goal_name;
+            double target;
+        
+            cout << "Savings goal name: ";
+            getline(cin, goal_name);
+        
+            cout << "Target amount ($): ";
+        
+            if (!(cin >> target)) {
+                cin.clear();
+                cin.ignore(10000, '\n');
+                cout << "Invalid amount." << endl;
+                continue;
             }
-
+        
+            cin.ignore(10000, '\n');
+        
+            manager.print_savings_progress(goal_name, target);
+        
+        } else if (choice == 10) {
+        
+            string month, year;
+        
+            cout << "Enter month (MM): ";
+            getline(cin, month);
+        
+            cout << "Enter year (YYYY): ";
+            getline(cin, year);
+        
+            manager.print_monthly_report(month, year);
+        
+        } else if (choice == 11) {
+        
+            string keyword;
+        
+            cout << "Enter search keyword: ";
+            getline(cin, keyword);
+        
+            manager.search_transactions(keyword);
+        
+        } else if (choice == 12) {
+        
+            if (manager.save_to_file(DATA_FILE)) {
+                cout << "Saved data to " << DATA_FILE
+                     << ". Goodbye!" << endl;
+            } else {
+                cout << "Error saving data to "
+                     << DATA_FILE << "." << endl;
+            }
+        
         } else {
-            cout << "Please select an option between 1 and 9." << endl;
+            cout << "Please select an option between 1 and 12."
+                 << endl;
         }
     }
 
