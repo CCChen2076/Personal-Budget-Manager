@@ -434,5 +434,4 @@ void BudgetManager::print_savings_progress(
     if (!found) {
         cout << "No matching transactions found." << endl;
     }
-    }
 }
