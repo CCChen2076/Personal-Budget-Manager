@@ -286,7 +286,7 @@ bool BudgetManager::load_from_file(const string& filename) {
 
     ifile.close();
     return true;
-
+  }
     long long BudgetManager::get_goal_saved_cents(
     const string& goal_name) const {
 
