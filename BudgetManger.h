@@ -38,6 +38,23 @@ public:
     void print_all_transactions() const;
     void print_budget_status() const;
 
+    // Savings goal tracker
+    long long get_goal_saved_cents(
+        const std::string& goal_name) const;
+    
+    void print_savings_progress(
+        const std::string& goal_name,
+        double target) const;
+    
+    // Monthly financial report
+    void print_monthly_report(
+        const std::string& month,
+        const std::string& year) const;
+    
+    // Transaction search
+    void search_transactions(
+        const std::string& keyword) const;
+
     bool save_to_file(const std::string& filename) const;
     bool load_from_file(const std::string& filename);
 
